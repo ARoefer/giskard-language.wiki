@@ -99,54 +99,56 @@ Lists are mostly used to accumulate constraints from multiple modules. The *+* o
     l4 = l1 + l2; # l4 = [a,b,a,b,c]
 
 ## Operators
-* _scalar a + scalar b = scalar c_: Scalar addition
-* _scalar a - scalar b = scalar c_: Scalar subtraction
-* _scalar a * scalar b = scalar c_: Scalar multiplication
-* _scalar a / scalar b = scalar c_: Scalar division
-* _scalar a * vec3 b = vec3 c_: Scaling of *b* by factor *a*
-* _vec3 a * scalar b = vec3 c_: Scaling of *a* by factor *b*
-* _vec3 a + vec3 b = vec3 c_: Vector addition
-* _vec3 a - vec3 b = vec3 c_: Vector subtraction
-* _vec3 a * vec3 b = scalar c_: Dot product of *a* and *b*
-* _frame a * vec3 b = vec3 c_: Vector *b* transformed by frame *a*
-* _rotation a * vec3 b = vec3 c_: Vector *b* rotated by rotation *a*
-* _frame a * frame b = frame c_: Frame *b* transformed by frame *a*
-* _rotation a * rotation b = rotation c_: Rotation *b* rotated by rotation *a*
+* _scalar a **+** scalar b = scalar_: Scalar addition
+* _scalar a **-** scalar b = scalar_: Scalar subtraction
+* _scalar a * scalar b = scalar_: Scalar multiplication
+* _scalar a / scalar b = scalar_: Scalar division
+* _scalar a * vec3 b = vec3_: Scaling of *b* by factor *a*
+* _vec3 a * scalar b = vec3_: Scaling of *a* by factor *b*
+* _vec3 a **+** vec3 b = vec3_: Vector addition
+* _vec3 a **-** vec3 b = vec3_: Vector subtraction
+* _vec3 a * vec3 b = scalar_: Dot product of *a* and *b*
+* _frame a * vec3 b = vec3_: Vector *b* transformed by frame *a*
+* _rotation a * vec3 b = vec3_: Vector *b* rotated by rotation *a*
+* _frame a * frame b = frame_: Frame *b* transformed by frame *a*
+* _rotation a * rotation b = rotation_: Rotation *b* rotated by rotation *a*
+* _list a *+* list b = list_: List concatenation
+* _list a *+* b = list_: Append *b* to list *a*
 
 ## Attributes
-* _vec3.x/ vec3.y /vec3.z_: *x,y,z* coordinate of a vector
-* _frame.pos_: Translation of a frame
-* _frame.rot_: Orientation of a frame
+* _vec3.**x**/ vec3.**y** /vec3.**z** = scalar_: *x,y,z* coordinate of a vector
+* _frame.**pos** = vec3_: Translation of a frame
+* _frame.**rot** = rotation_: Orientation of a frame
 
 ## Native Functions
 A list of functions provided by the language.
 
-* *frame frame(rotation r, vec3 p)*: Constructs a frame with orientation *r* and translation *p*
-* *frame invert(frame f)*: Inverse of *f*
+* *frame **frame**(rotation r, vec3 p)*: Constructs a frame with orientation *r* and translation *p*
+* *frame **invert**(frame f)*: Inverse of *f*
 
-* *rotation rotation(scalar x, scalar y, scalar z, scalar w)*: Constructs a rotation from Quaternion *(x,y,z,w)*. The values have to be constant.
-* *rotation rotation(vec3 axis, scalar angle)*: Constructs a rotation from *axis* and *angle*
-* *rotation slerp(rotation a, rotation b, scalar t)*: Spherically interpolated rotation at point *t* between *a* and *b*
-* *rotation invert(rotation r)*: Inverse of *r*
+* *rotation **rotation**(scalar x, scalar y, scalar z, scalar w)*: Constructs a rotation from Quaternion *(x,y,z,w)*. The values have to be constant.
+* *rotation **rotation**(vec3 axis, scalar angle)*: Constructs a rotation from *axis* and *angle*
+* *rotation **slerp**(rotation a, rotation b, scalar t)*: Spherically interpolated rotation at point *t* between *a* and *b*
+* *rotation **invert**(rotation r)*: Inverse of *r*
 
-* *scalar abs(scalar x)*: Absolute value of *x*
-* *scalar sin(scalar x)*: Sine of angle *x*
-* *scalar cos(scalar x)*: Cosine of angle *x*
-* *scalar tan(scalar x)*: Tangent of angle *x*
-* *scalar asin(scalar x)*: Arcsine of angle *x*
-* *scalar acos(scalar x)*: Arccosine of angle *x*
-* *scalar atan(scalar x)*: Arctangent of angle *x*
-* *scalar fmod(scalar x, scalar m)*: *x* modular *m*
-* *scalar max(scalar a, scalar b)*: Larger value of *a* and *b*
-* *scalar min(scalar a, scalar b)*: Smaller value of *a* and *b*
-* *scalar norm(vec3 a)*: Magnitude of *a*
+* *scalar **abs**(scalar x)*: Absolute value of *x*
+* *scalar **sin**(scalar x)*: Sine of angle *x*
+* *scalar **cos**(scalar x)*: Cosine of angle *x*
+* *scalar **tan**(scalar x)*: Tangent of angle *x*
+* *scalar **asin**(scalar x)*: Arcsine of angle *x*
+* *scalar **acos**(scalar x)*: Arccosine of angle *x*
+* *scalar **atan**(scalar x)*: Arctangent of angle *x*
+* *scalar **fmod**(scalar x, scalar m)*: *x* modular *m*
+* *scalar **max**(scalar a, scalar b)*: Larger value of *a* and *b*
+* *scalar **min**(scalar a, scalar b)*: Smaller value of *a* and *b*
+* *scalar **norm**(vec3 a)*: Magnitude of *a*
 
-* *vec3 cross(vec3 a, vec3 b)*: Cross product of *a* and *b*
-* *vec3 vec3(scalar x, scalar y, scalar z)*: Constructs the vector *(x,y,z)*.
-* *vec3 vec3(rotation r)*: Rotation vector of *r*
+* *vec3 **cross**(vec3 a, vec3 b)*: Cross product of *a* and *b*
+* *vec3 **vec3**(scalar x, scalar y, scalar z)*: Constructs the vector *(x,y,z)*.
+* *vec3 **vec3**(rotation r)*: Rotation vector of *r*
 
-* *softC softConstraint(scalar min, scalar max, scalar weight, scalar e, string name)*: A soft constraint bounding the alteration of *e* by *min* and *max*.
-* *hardC hardConstraint(scalar min, scalar max, scalar e)*: A hard constraint bounding the alteration of *e* by *min* and *max*.
-* *contC controllableConstraint(scalar min, scalar max, scalar weight, scalar e, string name)*: A controllable constraint declaring *e* controllable and bounding the alteration of *e* by *min* and *max*.
+* *softC **softConstraint**(scalar min, scalar max, scalar weight, scalar e, string name)*: A soft constraint bounding the alteration of *e* by *min* and *max*.
+* *hardC **hardConstraint**(scalar min, scalar max, scalar e)*: A hard constraint bounding the alteration of *e* by *min* and *max*.
+* *contC **controllableConstraint**(scalar min, scalar max, scalar weight, scalar e, string name)*: A controllable constraint declaring *e* controllable and bounding the alteration of *e* by *min* and *max*.
 
-* *qp QP(contC[] cc, softC[] sc, hardC[] hc)*: A QP-Solver operating with controllable constraints *cc*, soft constraints *sc* and hard constraints *hc* 
+* *qp **QP**(contC[] cc, softC[] sc, hardC[] hc)*: A QP-Solver operating with controllable constraints *cc*, soft constraints *sc* and hard constraints *hc* 
