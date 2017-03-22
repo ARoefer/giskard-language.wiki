@@ -5,7 +5,7 @@ The current idea is to define a controller as an expression that returns a *qp* 
 
 # Characters
 A list of control characters used in the controllers:
-* *;* ends an instruction.
+* *;* ends a declaration.
 * *{* & *}* begin and end a scope.
 * *[* & *]* begin and end lists.
 * *"* begins and ends strings.
@@ -91,4 +91,11 @@ Outputs expose internal expressions of a module to the outside. To make controll
     };
 
 ## Lists
+Lists are mostly used to accumulate constraints from multiple modules. The _+_ operator can be used on two lists or a list and an element to form a new list. Single elements can only be attached at the end lists. A quick example:
+
+    l1 = [a,b];
+    l2 = l1 + c;  # l2 = [a,b,c]
+    l3 = c + l1;  # Doesn't work
+    l4 = l1 + l2; # l4 = [a,b,a,b,c]
+
 
